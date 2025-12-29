@@ -1,0 +1,139 @@
+<?xml version="1.0" ?>
+<!-- *******************************************************************--> 
+<!-- Machine Tool Manufacturer        : Haas Automation                 -->  
+<!-- Machine Tool Model               : VF-3                            -->  
+<!-- Machine Tool Type                : 3-Axis Mill                     -->  
+<!-- Machine Tool Configuration       : Vertical Machining Center       -->
+<!-- Linear Axis Limits               : Xmin -508      Xmax +508        -->
+<!--                                  : Ymin -254      Ymax +254        -->
+<!--                                  : Zmin -635      Zmax 0           -->
+<!-- Component Tolerance              : 0.025, 0.05, 0.25               -->
+<!-- *******************************************************************--> 
+<!-- IMPORTANT NOTICE:                                              -->
+<!-- This project and its files are protected.                      -->
+<!-- You must obtain permission from the author before downloading  -->
+<!-- or using these files.                                          -->
+<!-- Contact: Harshith S                                            -->
+<!-- *******************************************************************--> 
+<!-- Machine Tool Manufacturer        : Haas Automation                 --> 
+
+<!--                        Who       : Harshith S                      -->
+<!--                        When      : 11.12.2025                      -->
+<!--                        Checked By: Nishok G                        -->
+<!--                        Checked   : 11.12.2025                      -->
+<!--                        Revision  : 1.005                           -->
+
+<!-- *******************************************************************--> 
+<!-- Haas VF-3 3-Axis Vertical Mill -->
+<machine xmlns="x-schema:PowermillMachineTool" POST="pmpFanuc.*">
+
+<!-- Where things are attached to the machine -->
+<table_attach_point PART="table" X="0" Y="0" Z="0"/>
+<head_attach_point PART="head" X="0" Y="0" Z="635" I="0" J="0" K="1"/>
+
+
+<!-- The static parts - Base and enclosure stay fixed -->
+<machine_part>
+    <model_list>
+        <dmt_file>
+            <path FILE="Haas_VF-3/Base/Base01.dmt"/>
+            <rgb R="31" G="31" B="31" />
+        </dmt_file>
+        <dmt_file>
+            <path FILE="Haas_VF-3/Base/Base02.dmt"/>
+            <rgb R="31" G="31" B="31" />
+        </dmt_file>
+        <dmt_file>
+            <path FILE="Haas_VF-3/Base/Base03.dmt"/>
+            <rgb R="31" G="31" B="31" />
+        </dmt_file>
+        <dmt_file>
+            <path FILE="Haas_VF-3/Base/Enclosure.dmt"/>
+            <rgb R="195" G="195" B="195" />
+        </dmt_file>
+        <dmt_file>
+            <path FILE="Haas_VF-3/Base/Monitor.dmt"/>
+            <rgb R="219" G="122" B="48" />
+        </dmt_file>
+    </model_list>
+</machine_part>
+<!-- Y Axis Assembly -->
+    <machine_part>
+        <axis>
+            <control_info ADDRESS="Y" VALUE="0" HOME="0" MIN="-254" MAX="254"/>
+            <!-- Y moves front-back, negative J value for proper direction -->
+            <simple_linear I="0" J="-1" K="0"/>
+        </axis>
+        <model_list>
+                <dmt_file>
+                   <path FILE="Haas_VF-3/Table/Y-Axis.dmt"/>
+                   <rgb R="51" G="51" B="51" />
+                </dmt_file>
+        </model_list>
+        
+<!-- X Axis Assembly -->
+<machine_part>
+    <axis>
+        <control_info ADDRESS="X" VALUE="0" HOME="0" MIN="-508" MAX="508"/>
+        <!-- X moves left-right, negative I value for proper direction -->
+        <simple_linear I="-1" J="0" K="0"/>
+    </axis>
+    <model_list>
+                <dmt_file>
+                   <path FILE="Haas_VF-3/Table/X-Axis.dmt"/>
+                   <rgb R="127" G="57" B="53" />
+                </dmt_file>
+    </model_list>
+    
+    
+        <!-- Table -->
+        <machine_part NAME="table">
+            <model_list>
+                <dmt_file>
+                    <path FILE="Haas_VF-3/Table/Table.dmt"/>
+                    <rgb R="226" G="228" B="227" />
+                </dmt_file>
+            </model_list>
+        </machine_part>
+    </machine_part>
+</machine_part>
+
+<!-- Z Axis Assembly -->
+<machine_part>
+    <axis>
+        <control_info ADDRESS="Z" VALUE="0" HOME="0" MIN="-635" MAX="0"/>
+        <!-- Z moves up-down, positive K value for upward movement from machine base -->
+        <!-- NOTE: In PowerMill, Z=0 is typically spindle UP position -->
+        <simple_linear I="0" J="0" K="1"/>
+    </axis>
+    <model_list>
+        <dmt_file>
+            <path FILE="Haas_VF-3/Head/Z-Axis.dmt"/>
+            <rgb R="129" G="168" B="224" />
+        </dmt_file>
+    </model_list>
+    
+    <!-- Head/Spindle -->
+    <machine_part NAME="head">
+        <model_list>
+            <dmt_file>
+                <path FILE="Haas_VF-3/Head/Spindle.dmt"/>
+                <rgb R="80" G="80" B="80" />
+            </dmt_file>
+            <dmt_file>
+                <path FILE="Haas_VF-3/Head/Logo02.dmt"/>
+                <rgb R="200" G="46" B="54" />
+            </dmt_file>
+            <dmt_file>
+                <path FILE="Haas_VF-3/Head/Logo01.dmt"/>
+                <rgb R="200" G="46" B="54" />
+            </dmt_file>
+            <dmt_file>
+                <path FILE="Haas_VF-3/Head/Coolant.dmt"/>
+                <rgb R="150" G="130" B="96" />
+            </dmt_file>
+        </model_list>
+    </machine_part>
+</machine_part>
+
+</machine>
